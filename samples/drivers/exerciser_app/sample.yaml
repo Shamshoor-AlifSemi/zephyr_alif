@@ -1,0 +1,20 @@
+sample:
+  description: Multi-peripheral exerciser (LED, OSPI, SPI loopback, SD, USB, BMI323, WM8904)
+  name: exerciser_app
+tests:
+  sample.drivers.exerciser_app:
+    tags:
+      - drivers
+      - shell
+      - spi
+      - flash
+      - usb
+      - sensor
+      - audio
+    platform_allow: balletto
+    depends_on: gpio
+    harness: console
+    harness_config:
+      type: multi_line
+      regex:
+        - "Exerciser App"

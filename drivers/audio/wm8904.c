@@ -41,23 +41,23 @@ static int wm8904_protocol_config(const struct device *dev, audio_dai_type_t dai
 	wm8904_protocol_t proto;
 
 	switch (dai_type) {
-	case AUDIO_DAI_TYPE_I2S:
-		proto = kWM8904_ProtocolI2S;
-		break;
-	case AUDIO_DAI_TYPE_LEFT_JUSTIFIED:
-		proto = kWM8904_ProtocolLeftJustified;
-		break;
-	case AUDIO_DAI_TYPE_RIGHT_JUSTIFIED:
-		proto = kWM8904_ProtocolRightJustified;
-		break;
-	case AUDIO_DAI_TYPE_PCMA:
-		proto = kWM8904_ProtocolPCMA;
-		break;
-	case AUDIO_DAI_TYPE_PCMB:
-		proto = kWM8904_ProtocolPCMB;
-		break;
-	default:
-		return -EINVAL;
+		case AUDIO_DAI_TYPE_I2S:
+			proto = kWM8904_ProtocolI2S;
+			break;
+		case AUDIO_DAI_TYPE_LEFT_JUSTIFIED:
+			proto = kWM8904_ProtocolLeftJustified;
+			break;
+		case AUDIO_DAI_TYPE_RIGHT_JUSTIFIED:
+			proto = kWM8904_ProtocolRightJustified;
+			break;
+		case AUDIO_DAI_TYPE_PCMA:
+			proto = kWM8904_ProtocolPCMA;
+			break;
+		case AUDIO_DAI_TYPE_PCMB:
+			proto = kWM8904_ProtocolPCMB;
+			break;
+		default:
+			return -EINVAL;
 	}
 
 	wm8904_update_reg(dev, WM8904_REG_AUDIO_IF_1, (0x0003U | (1U << 4U)), (uint16_t)proto);
@@ -75,75 +75,75 @@ static int wm8904_audio_fmt_config(const struct device *dev, audio_dai_cfg_t *cf
 	uint16_t word_size = cfg->i2s.word_size;
 
 	switch (cfg->i2s.frame_clk_freq) {
-	case 8000:
-		wm_sample_rate = kWM8904_SampleRate8kHz;
-		break;
-	case 11025:
-		wm_sample_rate = kWM8904_SampleRate11025Hz;
-		break;
-	case 12000:
-		wm_sample_rate = kWM8904_SampleRate12kHz;
-		break;
-	case 16000:
-		wm_sample_rate = kWM8904_SampleRate16kHz;
-		break;
-	case 22050:
-		wm_sample_rate = kWM8904_SampleRate22050Hz;
-		break;
-	case 24000:
-		wm_sample_rate = kWM8904_SampleRate24kHz;
-		break;
-	case 32000:
-		wm_sample_rate = kWM8904_SampleRate32kHz;
-		break;
-	case 44100:
-		wm_sample_rate = kWM8904_SampleRate44100Hz;
-		break;
-	case 48000:
-		wm_sample_rate = kWM8904_SampleRate48kHz;
-		break;
-	default:
-		LOG_WRN("Invalid codec sample rate: %d", cfg->i2s.frame_clk_freq);
-		return -EINVAL;
+		case 8000:
+			wm_sample_rate = kWM8904_SampleRate8kHz;
+			break;
+		case 11025:
+			wm_sample_rate = kWM8904_SampleRate11025Hz;
+			break;
+		case 12000:
+			wm_sample_rate = kWM8904_SampleRate12kHz;
+			break;
+		case 16000:
+			wm_sample_rate = kWM8904_SampleRate16kHz;
+			break;
+		case 22050:
+			wm_sample_rate = kWM8904_SampleRate22050Hz;
+			break;
+		case 24000:
+			wm_sample_rate = kWM8904_SampleRate24kHz;
+			break;
+		case 32000:
+			wm_sample_rate = kWM8904_SampleRate32kHz;
+			break;
+		case 44100:
+			wm_sample_rate = kWM8904_SampleRate44100Hz;
+			break;
+		case 48000:
+			wm_sample_rate = kWM8904_SampleRate48kHz;
+			break;
+		default:
+			LOG_WRN("Invalid codec sample rate: %d", cfg->i2s.frame_clk_freq);
+			return -EINVAL;
 	}
 
 	wm8904_read_reg(dev, WM8904_REG_CLK_RATES_0, &mclkDiv);
 	fs = (mclk >> (mclkDiv & 0x1U)) / cfg->i2s.frame_clk_freq;
 
 	switch (fs) {
-	case 64:
-		wmfs_ratio = kWM8904_FsRatio64X;
-		break;
-	case 128:
-		wmfs_ratio = kWM8904_FsRatio128X;
-		break;
-	case 192:
-		wmfs_ratio = kWM8904_FsRatio192X;
-		break;
-	case 256:
-		wmfs_ratio = kWM8904_FsRatio256X;
-		break;
-	case 384:
-		wmfs_ratio = kWM8904_FsRatio384X;
-		break;
-	case 512:
-		wmfs_ratio = kWM8904_FsRatio512X;
-		break;
-	case 768:
-		wmfs_ratio = kWM8904_FsRatio768X;
-		break;
-	case 1024:
-		wmfs_ratio = kWM8904_FsRatio1024X;
-		break;
-	case 1408:
-		wmfs_ratio = kWM8904_FsRatio1408X;
-		break;
-	case 1536:
-		wmfs_ratio = kWM8904_FsRatio1536X;
-		break;
-	default:
-		LOG_WRN("Invalid Fs ratio: %d", fs);
-		return -EINVAL;
+		case 64:
+			wmfs_ratio = kWM8904_FsRatio64X;
+			break;
+		case 128:
+			wmfs_ratio = kWM8904_FsRatio128X;
+			break;
+		case 192:
+			wmfs_ratio = kWM8904_FsRatio192X;
+			break;
+		case 256:
+			wmfs_ratio = kWM8904_FsRatio256X;
+			break;
+		case 384:
+			wmfs_ratio = kWM8904_FsRatio384X;
+			break;
+		case 512:
+			wmfs_ratio = kWM8904_FsRatio512X;
+			break;
+		case 768:
+			wmfs_ratio = kWM8904_FsRatio768X;
+			break;
+		case 1024:
+			wmfs_ratio = kWM8904_FsRatio1024X;
+			break;
+		case 1408:
+			wmfs_ratio = kWM8904_FsRatio1408X;
+			break;
+		case 1536:
+			wmfs_ratio = kWM8904_FsRatio1536X;
+			break;
+		default:
+			LOG_WRN("Invalid Fs ratio: %d", fs);
+			return -EINVAL;
 	}
 
 	/* Disable SYSCLK */
@@ -151,26 +151,26 @@ static int wm8904_audio_fmt_config(const struct device *dev, audio_dai_cfg_t *cf
 
 	/* Set Clock ratio and sample rate */
 	wm8904_write_reg(dev, WM8904_REG_CLK_RATES_1,
-			 ((wmfs_ratio) << 10U) | (uint16_t)(wm_sample_rate));
+			((wmfs_ratio) << 10U) | (uint16_t)(wm_sample_rate));
 
 	switch (cfg->i2s.word_size) {
-	case 16:
-		word_size = 0;
-		break;
-	case 20:
-		word_size = 1;
-		break;
-	case 24:
-		word_size = 2;
-		break;
-	case 32:
-		word_size = 3;
-		break;
-	default:
-		LOG_ERR("Word size %d bits not supported; falling back to 16 bits",
-			cfg->i2s.word_size);
-		word_size = 0;
-		break;
+		case 16:
+			word_size = 0;
+			break;
+		case 20:
+			word_size = 1;
+			break;
+		case 24:
+			word_size = 2;
+			break;
+		case 32:
+			word_size = 3;
+			break;
+		default:
+			LOG_ERR("Word size %d bits not supported; falling back to 16 bits",
+					cfg->i2s.word_size);
+			word_size = 0;
+			break;
 	}
 	/* Set bit resolution */
 	wm8904_update_reg(dev, WM8904_REG_AUDIO_IF_1, (0x000CU), ((uint16_t)(word_size) << 2U));
@@ -181,38 +181,38 @@ static int wm8904_audio_fmt_config(const struct device *dev, audio_dai_cfg_t *cf
 }
 
 static int wm8904_out_update(
-	const struct device *dev,
-	audio_channel_t channel,
-	uint16_t val,
-	uint16_t mask
-)
+		const struct device *dev,
+		audio_channel_t channel,
+		uint16_t val,
+		uint16_t mask
+		)
 {
 	switch (channel) {
-	case AUDIO_CHANNEL_FRONT_LEFT:
-		wm8904_update_reg(dev, WM8904_REG_ANALOG_OUT2_LEFT, mask, val);
-		return 0;
+		case AUDIO_CHANNEL_FRONT_LEFT:
+			wm8904_update_reg(dev, WM8904_REG_ANALOG_OUT2_LEFT, mask, val);
+			return 0;
 
-	case AUDIO_CHANNEL_FRONT_RIGHT:
-		wm8904_update_reg(dev, WM8904_REG_ANALOG_OUT2_RIGHT, mask, val);
-		return 0;
+		case AUDIO_CHANNEL_FRONT_RIGHT:
+			wm8904_update_reg(dev, WM8904_REG_ANALOG_OUT2_RIGHT, mask, val);
+			return 0;
 
-	case AUDIO_CHANNEL_HEADPHONE_LEFT:
-		wm8904_update_reg(dev, WM8904_REG_ANALOG_OUT1_LEFT, mask, val);
-		return 0;
+		case AUDIO_CHANNEL_HEADPHONE_LEFT:
+			wm8904_update_reg(dev, WM8904_REG_ANALOG_OUT1_LEFT, mask, val);
+			return 0;
 
-	case AUDIO_CHANNEL_HEADPHONE_RIGHT:
-		wm8904_update_reg(dev, WM8904_REG_ANALOG_OUT1_RIGHT, mask, val);
-		return 0;
+		case AUDIO_CHANNEL_HEADPHONE_RIGHT:
+			wm8904_update_reg(dev, WM8904_REG_ANALOG_OUT1_RIGHT, mask, val);
+			return 0;
 
-	case AUDIO_CHANNEL_ALL:
-		wm8904_update_reg(dev, WM8904_REG_ANALOG_OUT1_LEFT, mask, val);
-		wm8904_update_reg(dev, WM8904_REG_ANALOG_OUT1_RIGHT, mask, val);
-		wm8904_update_reg(dev, WM8904_REG_ANALOG_OUT2_LEFT, mask, val);
-		wm8904_update_reg(dev, WM8904_REG_ANALOG_OUT2_RIGHT, mask, val);
-		return 0;
+		case AUDIO_CHANNEL_ALL:
+			wm8904_update_reg(dev, WM8904_REG_ANALOG_OUT1_LEFT, mask, val);
+			wm8904_update_reg(dev, WM8904_REG_ANALOG_OUT1_RIGHT, mask, val);
+			wm8904_update_reg(dev, WM8904_REG_ANALOG_OUT2_LEFT, mask, val);
+			wm8904_update_reg(dev, WM8904_REG_ANALOG_OUT2_RIGHT, mask, val);
+			return 0;
 
-	default:
-		return -EINVAL;
+		default:
+			return -EINVAL;
 	}
 }
 
@@ -236,28 +236,28 @@ static int wm8904_out_mute_config(const struct device *dev, audio_channel_t chan
 }
 
 static int wm8904_in_update(
-	const struct device *dev,
-	audio_channel_t channel,
-	uint16_t mask,
-	uint16_t val
-)
+		const struct device *dev,
+		audio_channel_t channel,
+		uint16_t mask,
+		uint16_t val
+		)
 {
 	switch (channel) {
-	case AUDIO_CHANNEL_FRONT_LEFT:
-		wm8904_update_reg(dev, WM8904_REG_ANALOG_LEFT_IN_0, mask, val);
-		return 0;
+		case AUDIO_CHANNEL_FRONT_LEFT:
+			wm8904_update_reg(dev, WM8904_REG_ANALOG_LEFT_IN_0, mask, val);
+			return 0;
 
-	case AUDIO_CHANNEL_FRONT_RIGHT:
-		wm8904_update_reg(dev, WM8904_REG_ANALOG_RIGHT_IN_0, mask, val);
-		return 0;
+		case AUDIO_CHANNEL_FRONT_RIGHT:
+			wm8904_update_reg(dev, WM8904_REG_ANALOG_RIGHT_IN_0, mask, val);
+			return 0;
 
-	case AUDIO_CHANNEL_ALL:
-		wm8904_update_reg(dev, WM8904_REG_ANALOG_LEFT_IN_0, mask, val);
-		wm8904_update_reg(dev, WM8904_REG_ANALOG_RIGHT_IN_0, mask, val);
-		return 0;
+		case AUDIO_CHANNEL_ALL:
+			wm8904_update_reg(dev, WM8904_REG_ANALOG_LEFT_IN_0, mask, val);
+			wm8904_update_reg(dev, WM8904_REG_ANALOG_RIGHT_IN_0, mask, val);
+			return 0;
 
-	default:
-		return -EINVAL;
+		default:
+			return -EINVAL;
 	}
 }
 
@@ -291,16 +291,16 @@ static int wm8904_route_input(const struct device *dev, audio_channel_t channel,
 	uint8_t reg;
 
 	switch (channel) {
-	case AUDIO_CHANNEL_FRONT_LEFT:
-		reg = WM8904_REG_ANALOG_LEFT_IN_1;
-		break;
+		case AUDIO_CHANNEL_FRONT_LEFT:
+			reg = WM8904_REG_ANALOG_LEFT_IN_1;
+			break;
 
-	case AUDIO_CHANNEL_FRONT_RIGHT:
-		reg = WM8904_REG_ANALOG_RIGHT_IN_1;
-		break;
+		case AUDIO_CHANNEL_FRONT_RIGHT:
+			reg = WM8904_REG_ANALOG_RIGHT_IN_1;
+			break;
 
-	default:
-		return -EINVAL;
+		default:
+			return -EINVAL;
 	}
 
 	wm8904_update_reg(dev, reg, mask, val);
@@ -332,72 +332,72 @@ static void wm8904_set_master_clock(const struct device *dev, audio_dai_cfg_t *c
 	LOG_INF("blk %d", bclk);
 
 	switch (bclkDiv) {
-	case 10:
-		audioInterface |= 0U;
-		break;
-	case 15:
-		audioInterface |= 1U;
-		break;
-	case 20:
-		/* Avoid MISRA 16.4 violation */
-		break;
-	case 30:
-		/* Avoid MISRA 16.4 violation */
-		break;
-	case 40:
-		/* Avoid MISRA 16.4 violation */
-		break;
-	case 50:
-		audioInterface |= (uint16_t)bclkDiv / 10U;
-		break;
-	case 55:
-		audioInterface |= 6U;
-		break;
-	case 60:
-		audioInterface |= 7U;
-		break;
-	case 80:
-		audioInterface |= 8U;
-		break;
-	case 100:
-		/* Avoid MISRA 16.4 violation */
-		break;
-	case 110:
-		/* Avoid MISRA 16.4 violation */
-		break;
-	case 120:
-		audioInterface |= (uint16_t)bclkDiv / 10U - 1U;
-		break;
-	case 160:
-		audioInterface |= 12U;
-		break;
-	case 200:
-		audioInterface |= 13U;
-		break;
-	case 220:
-		audioInterface |= 14U;
-		break;
-	case 240:
-		audioInterface |= 15U;
-		break;
-	case 250:
-		audioInterface |= 16U;
-		break;
-	case 300:
-		audioInterface |= 17U;
-		break;
-	case 320:
-		audioInterface |= 18U;
-		break;
-	case 440:
-		audioInterface |= 19U;
-		break;
-	case 480:
-		audioInterface |= 20U;
-		break;
-	default:
-		LOG_ERR("invalid audio interface for wm8904 %d", bclkDiv);
-		return;
+		case 10:
+			audioInterface |= 0U;
+			break;
+		case 15:
+			audioInterface |= 1U;
+			break;
+		case 20:
+			/* Avoid MISRA 16.4 violation */
+			break;
+		case 30:
+			/* Avoid MISRA 16.4 violation */
+			break;
+		case 40:
+			/* Avoid MISRA 16.4 violation */
+			break;
+		case 50:
+			audioInterface |= (uint16_t)bclkDiv / 10U;
+			break;
+		case 55:
+			audioInterface |= 6U;
+			break;
+		case 60:
+			audioInterface |= 7U;
+			break;
+		case 80:
+			audioInterface |= 8U;
+			break;
+		case 100:
+			/* Avoid MISRA 16.4 violation */
+			break;
+		case 110:
+			/* Avoid MISRA 16.4 violation */
+			break;
+		case 120:
+			audioInterface |= (uint16_t)bclkDiv / 10U - 1U;
+			break;
+		case 160:
+			audioInterface |= 12U;
+			break;
+		case 200:
+			audioInterface |= 13U;
+			break;
+		case 220:
+			audioInterface |= 14U;
+			break;
+		case 240:
+			audioInterface |= 15U;
+			break;
+		case 250:
+			audioInterface |= 16U;
+			break;
+		case 300:
+			audioInterface |= 17U;
+			break;
+		case 320:
+			audioInterface |= 18U;
+			break;
+		case 440:
+			audioInterface |= 19U;
+			break;
+		case 480:
+			audioInterface |= 20U;
+			break;
+		default:
+			LOG_ERR("invalid audio interface for wm8904 %d", bclkDiv);
+			return;
 	}
 
 	/* bclk divider */
@@ -422,10 +422,6 @@ static int wm8904_configure(const struct device *dev, struct audio_codec_cfg *cf
 	}
 
 	wm8904_soft_reset(dev);
-
-	if (cfg->dai_route == AUDIO_ROUTE_BYPASS) {
-		return 0;
-	}
 
 	/* MCLK_INV=0, SYSCLK_SRC=0, TOCLK_RATE=0, OPCLK_ENA=1,
 	 * CLK_SYS_ENA=1, CLK_DSP_ENA=1, TOCLK_ENA=1
@@ -486,19 +482,23 @@ static int wm8904_configure(const struct device *dev, struct audio_codec_cfg *cf
 
 	wm8904_protocol_config(dev, cfg->dai_type);
 	wm8904_update_reg(dev, WM8904_REG_CLK_RATES_2, (uint16_t)(1UL << 14U),
-			  (uint16_t)(dev_cfg->clock_source));
+			(uint16_t)(dev_cfg->clock_source));
 
 	if (dev_cfg->clock_source == 0) {
-		int err = clock_control_on(dev_cfg->mclk_dev, dev_cfg->mclk_name);
+		if (dev_cfg->mclk_dev == NULL) {
+			LOG_WRN("MCLK clock source not described in devicetree; using app frequency");
+		} else {
+			int err = clock_control_on(dev_cfg->mclk_dev, dev_cfg->mclk_name);
 
-		if (err < 0) {
-			LOG_ERR("MCLK clock source enable fail: %d", err);
-		}
+			if (err < 0) {
+				LOG_ERR("MCLK clock source enable fail: %d", err);
+			}
 
-		err = clock_control_get_rate(dev_cfg->mclk_dev, dev_cfg->mclk_name,
-					     &cfg->mclk_freq);
-		if (err < 0) {
-			LOG_ERR("MCLK clock source freq acquire fail: %d", err);
+			err = clock_control_get_rate(dev_cfg->mclk_dev, dev_cfg->mclk_name,
+					&cfg->mclk_freq);
+			if (err < 0) {
+				LOG_ERR("MCLK clock source freq acquire fail: %d", err);
+			}
 		}
 	}
 
@@ -513,21 +513,28 @@ static int wm8904_configure(const struct device *dev, struct audio_codec_cfg *cf
 	}
 
 	switch (cfg->dai_route) {
-	case AUDIO_ROUTE_PLAYBACK:
-		wm8904_configure_output(dev);
-		break;
+		case AUDIO_ROUTE_BYPASS:
+			/* Route the headphone outputs from the analog bypass path. */
+			wm8904_update_reg(dev, WM8904_REG_ANALOG_OUT12_ZC, 0x000FU, 0x000FU);
+			wm8904_configure_output(dev);
+			wm8904_configure_input(dev);
+			break;
 
-	case AUDIO_ROUTE_CAPTURE:
-		wm8904_configure_input(dev);
-		break;
+		case AUDIO_ROUTE_PLAYBACK:
+			wm8904_configure_output(dev);
+			break;
 
-	case AUDIO_ROUTE_PLAYBACK_CAPTURE:
-		wm8904_configure_output(dev);
-		wm8904_configure_input(dev);
-		break;
+		case AUDIO_ROUTE_CAPTURE:
+			wm8904_configure_input(dev);
+			break;
 
-	default:
-		break;
+		case AUDIO_ROUTE_PLAYBACK_CAPTURE:
+			wm8904_configure_output(dev);
+			wm8904_configure_input(dev);
+			break;
+
+		default:
+			break;
 	}
 
 	return 0;
@@ -542,20 +549,20 @@ static void wm8904_stop_output(const struct device *dev)
 }
 
 static int wm8904_set_property(const struct device *dev, audio_property_t property,
-			       audio_channel_t channel, audio_property_value_t val)
+		audio_channel_t channel, audio_property_value_t val)
 {
 	switch (property) {
-	case AUDIO_PROPERTY_OUTPUT_VOLUME:
-		return wm8904_out_volume_config(dev, channel, val.vol);
+		case AUDIO_PROPERTY_OUTPUT_VOLUME:
+			return wm8904_out_volume_config(dev, channel, val.vol);
 
-	case AUDIO_PROPERTY_OUTPUT_MUTE:
-		return wm8904_out_mute_config(dev, channel, val.mute);
+		case AUDIO_PROPERTY_OUTPUT_MUTE:
+			return wm8904_out_mute_config(dev, channel, val.mute);
 
-	case AUDIO_PROPERTY_INPUT_VOLUME:
-		return wm8904_in_volume_config(dev, channel, val.vol);
+		case AUDIO_PROPERTY_INPUT_VOLUME:
+			return wm8904_in_volume_config(dev, channel, val.vol);
 
-	case AUDIO_PROPERTY_INPUT_MUTE:
-		return wm8904_in_mute_config(dev, channel, val.mute);
+		case AUDIO_PROPERTY_INPUT_MUTE:
+			return wm8904_in_mute_config(dev, channel, val.mute);
 	}
 
 	return -EINVAL;
@@ -568,16 +575,16 @@ static int wm8904_apply_properties(const struct device *dev)
 	 * channel pair.
 	 */
 	wm8904_update_reg(
-		dev,
-		WM8904_REG_ANALOG_OUT1_LEFT,
-		WM8904_REGVAL_OUT_VOL(0, 1, 0, 0),
-		WM8904_REGMASK_OUT_MUTE
-	);
+			dev,
+			WM8904_REG_ANALOG_OUT1_LEFT,
+			WM8904_REGVAL_OUT_VOL(0, 1, 0, 0),
+			WM8904_REGMASK_OUT_MUTE
+			);
 	wm8904_update_reg(dev,
-		WM8904_REG_ANALOG_OUT2_LEFT,
-		WM8904_REGVAL_OUT_VOL(0, 1, 0, 0),
-		WM8904_REGMASK_OUT_MUTE
-	);
+			WM8904_REG_ANALOG_OUT2_LEFT,
+			WM8904_REGVAL_OUT_VOL(0, 1, 0, 0),
+			WM8904_REGMASK_OUT_MUTE
+			);
 
 	return 0;
 }
@@ -609,7 +616,7 @@ static void wm8904_read_reg(const struct device *dev, uint8_t reg, uint16_t *val
 	int ret;
 
 	ret = i2c_write_read(dev_cfg->i2c.bus, dev_cfg->i2c.addr, &reg, sizeof(reg), &value,
-			     sizeof(value));
+			sizeof(value));
 	if (ret == 0) {
 		*val = (value >> 8) & 0xff;
 		*val += ((value & 0xff) << 8);
@@ -672,10 +679,14 @@ static const struct audio_codec_api wm8904_driver_api = {
 	static const struct wm8904_driver_config wm8904_device_config_##n = {                      \
 		.i2c = I2C_DT_SPEC_INST_GET(n),                                                    \
 		.clock_source = DT_INST_PROP_OR(n, clk_source, 0),                                 \
-		.mclk_dev = DEVICE_DT_GET(DT_INST_CLOCKS_CTLR_BY_NAME(n, mclk)),                   \
-		.mclk_name = (clock_control_subsys_t)DT_INST_CLOCKS_CELL_BY_NAME(n, mclk, name)};  \
-                                                                                                   \
-	DEVICE_DT_INST_DEFINE(n, NULL, NULL, NULL, &wm8904_device_config_##n,        \
-			      POST_KERNEL, CONFIG_AUDIO_CODEC_INIT_PRIORITY, &wm8904_driver_api);
+		.mclk_dev = COND_CODE_1(DT_INST_NODE_HAS_PROP(n, clocks),                          \
+				(DEVICE_DT_GET(DT_INST_CLOCKS_CTLR_BY_NAME(n, mclk))), \
+				(NULL)),                                                 \
+		.mclk_name = COND_CODE_1(DT_INST_NODE_HAS_PROP(n, clocks),                        \
+				((clock_control_subsys_t)DT_INST_CLOCKS_CELL_BY_NAME(n, mclk, name)), \
+				((clock_control_subsys_t)0))};                                  \
+				\
+				DEVICE_DT_INST_DEFINE(n, NULL, NULL, NULL, &wm8904_device_config_##n,        \
+						POST_KERNEL, CONFIG_AUDIO_CODEC_INIT_PRIORITY, &wm8904_driver_api);
 
 DT_INST_FOREACH_STATUS_OKAY(WM8904_INIT)
